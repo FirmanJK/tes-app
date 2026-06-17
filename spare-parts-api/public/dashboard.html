@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Inventory Spare Parts - PT Avia Avian Tbk</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard Inventory Spare Parts</h1>
+        <p class="subtitle">PT Avia Avian Tbk - Divisi Manufaktur</p>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h2>Filter Data</h2>
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label>Search Part Name / Code:</label>
+                    <input type="text" id="searchInput" placeholder="Cari nama atau kode part...">
+                </div>
+                
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select id="categoryFilter">
+                        <option value="">-- Semua Category --</option>
+                        <option value="mechanical">Mechanical</option>
+                        <option value="electrical">Electrical</option>
+                        <option value="hydraulic">Hydraulic</option>
+                        <option value="pneumatic">Pneumatic</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select id="statusFilter">
+                        <option value="">-- Semua Status --</option>
+                        <option value="safe">Safe</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+            <div class="spinner"></div>
+            <span>Loading data...</span>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+            <table id="sparePartsTable">
+                <thead>
+                    <tr>
+                        <th>Part Code</th>
+                        <th>Part Name</th>
+                        <th>Current Stock</th>
+                        <th>Minimum Stock</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data akan dimuat via AJAX -->
+                </tbody>
+            </table>
+            
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>Tidak ada data yang ditemukan</p>
+            </div>
+            
+            <!-- Error State -->
+            <div id="errorState" class="error-state" style="display: none;">
+                <p class="error-message"></p>
+                <button id="retryBtn" class="btn btn-retry">Coba Lagi</button>
+            </div>
+        </div>
+
+        <!-- Button untuk buka modal -->
+        <button id="openModalBtn" class="btn btn-primary">Record Penggunaan Spare Part</button>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="usageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Record Penggunaan Spare Part</h2>
+                <span class="close">&times;</span>
+            </div>
+            
+            <form id="usageForm">
+                <div class="form-group">
+                    <label for="machineSelect">Machine: <span class="required">*</span></label>
+                    <select id="machineSelect" name="machine_id" required>
+                        <option value="">-- Pilih Machine --</option>
+                    </select>
+                    <span class="error-msg" id="machineError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="sparePartSelect">Spare Part: <span class="required">*</span></label>
+                    <select id="sparePartSelect" name="spare_part_id" required>
+                        <option value="">-- Pilih Spare Part --</option>
+                    </select>
+                    <span class="error-msg" id="sparePartError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantityInput">Quantity: <span class="required">*</span></label>
+                    <input type="number" id="quantityInput" name="quantity_used" min="1" required>
+                    <span class="error-msg" id="quantityError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="notesInput">Notes: <span class="required">*</span></label>
+                    <textarea id="notesInput" name="notes" rows="4" required></textarea>
+                    <span class="error-msg" id="notesError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="recordedByInput">Recorded By: <span class="required">*</span></label>
+                    <input type="text" id="recordedByInput" name="recorded_by" required>
+                    <span class="error-msg" id="recordedByError"></span>
+                </div>
+
+                <!-- Loading indicator di form -->
+                <div id="formLoading" class="form-loading" style="display: none;">
+                    <div class="spinner-small"></div>
+                    <span>Submitting...</span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Submit</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
